@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sapa Menggunakan AJAX dan PHP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        h3 {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        #response {
+            margin-top: 10px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            text-align: left;
+            font-size: 14px;
+            color: #555;
+            min-height: 20px;
+        }
+        .error {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24 !important;
+        }
+        .success {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Form Sapa Menggunakan AJAX dan PHP</h2>
+        
+        <label for="nama">Masukkan Nama Anda:</label>
+        <input type="text" id="nama" placeholder="Contoh: Alex">
+        
+        <button onclick="kirimData()">Kirim</button>
+        
+        <h3>Respon Server:</h3>
+        <div id="response">Menunggu input...</div>
+    </div>
+
+    <script>
+        function kirimData() {
+            const nama = document.getElementById('nama').value;
+            const responseDiv = document.getElementById('response');
+
+            responseDiv.className = ''; // Reset class
+
+            // Siapkan data untuk dikirim
+            const formData = new FormData();
+            formData.append('nama', nama);
+
+            // Proses AJAX menggunakan Fetch API
+            fetch('server.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(data => {
+                responseDiv.innerHTML = data;
+
+                // Kondisi untuk mengubah warna kotak respon (sesuai gambar contoh)
+                if (data.includes("tidak boleh kosong")) {
+                    responseDiv.classList.add('error');
+                } else {
+                    responseDiv.classList.add('success');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                responseDiv.innerHTML = "Terjadi kesalahan pada server.";
+            });
+        }
+    </script>
+
+</body>
+</html>
